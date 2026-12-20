@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hanzi Helper Privacy Policy</title>
+  <style>
+    :root { color-scheme: light dark; }
+    body {
+      margin: 0;
+      padding: 2rem 1.25rem;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.65;
+      color: #1f2328;
+      background: #f6f8fa;
+    }
+    main {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 2rem 2.25rem;
+      background: #fff;
+      border: 1px solid #d0d7de;
+      border-radius: 12px;
+    }
+    h1 { margin-top: 0; font-size: 1.75rem; }
+    h2 { margin-top: 2rem; font-size: 1.2rem; }
+    .meta { color: #57606a; font-size: 0.95rem; }
+    a { color: #0969da; }
+    li + li { margin-top: 0.4rem; }
+    @media (prefers-color-scheme: dark) {
+      body { color: #e6edf3; background: #0d1117; }
+      main { background: #161b22; border-color: #30363d; }
+      .meta { color: #8b949e; }
+      a { color: #58a6ff; }
+    }
+    @media (max-width: 600px) {
+      body { padding: 1rem 0.75rem; }
+      main { padding: 1.25rem 1.15rem; border-radius: 8px; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Hanzi Helper Privacy Policy</h1>
+    <p class="meta">
+      Applies to the browser extension <strong>漢字助手 — Chinese Character Helper</strong> ("Hanzi Helper").<br>
+      Effective date: December 20, 2026.
+    </p>
+
+    <h2>Summary</h2>
+    <p>
+      Hanzi Helper does not collect, store, sell, or share personal data. The developer operates no servers
+      and uses no analytics, telemetry, advertising, or tracking. There are no cookies or tracking scripts on
+      this page.
+    </p>
+
+    <h2>Data handled by the extension</h2>
+    <ul>
+      <li>
+        <strong>Settings</strong> are stored in Chrome extension storage on the device. Settings such as
+        display and behavior toggles may be synced by Chrome if the user enables Chrome sync in their own
+        browser account. The developer does not receive this data.
+      </li>
+      <li>
+        <strong>Web pages and PDF files</strong> are processed locally in the browser. Hover lookups, PDF
+        rendering, Ruby annotations, and text-to-speech happen on the device, and their content is not sent
+        to the developer.
+      </li>
+      <li>
+        <strong>Optional Gemini API key and analysis text.</strong> If the user enters their own Google
+        Gemini API key in the Analyzer, the key is stored locally in Chrome extension storage
+        (<code>chrome.storage.local</code>) and used only to call Google's Gemini API
+        (<code>generativelanguage.googleapis.com</code>) when the user clicks Analyze or Giải tự. The text
+        the user chooses to analyze is sent directly from the browser to Google under the user's own key
+        and Google's terms. The key and analyzed text are never sent to the developer. The user can clear
+        the key or analysis text at any time from the Analyzer.
+      </li>
+      <li>
+        <strong>Offline Giải tự library.</strong> Bundled articles and dictionaries ship inside the
+        extension; local counts of characters without a bundled article are kept on the device to help
+        prioritize future content. They are not transmitted to the developer.
+      </li>
+      <li>
+        <strong>Text-to-speech</strong> uses the browser/OS <code>speechSynthesis</code> voices and sends no
+        audio data to the developer.
+      </li>
+    </ul>
+
+    <h2>Third-party services</h2>
+    <ul>
+      <li>
+        <strong>Google Gemini API</strong> is contacted only when the user provides their own API key and
+        initiates an analysis. Data sent to Google is governed by the user's Google account and Google's
+        terms and privacy policy.
+      </li>
+      <li>
+        <strong>Chrome sync</strong>, if enabled by the user in their browser, syncs extension settings
+        through the user's own Google account.
+      </li>
+    </ul>
+
+    <h2>Data sharing and retention</h2>
+    <p>
+      The developer does not receive, sell, rent, or share user data. Settings, API keys, and local counts
+      remain in browser storage until the user clears them or uninstalls the extension.
+    </p>
+
+    <h2>Changes to this policy</h2>
+    <p>
+      If this policy changes, the updated version will be posted on this page with a new effective date.
+    </p>
+
+    <h2>Contact</h2>
+    <p>
+      Questions about this policy can be raised through the public issue tracker:
+      <a href="https://github.com/hthmkt12/hanzi-helper-privacy/issues">github.com/hthmkt12/hanzi-helper-privacy/issues</a>.
+    </p>
+  </main>
+</body>
+</html>
