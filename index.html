@@ -44,7 +44,7 @@
     <h1>Hanzi Helper Privacy Policy</h1>
     <p class="meta">
       Applies to the browser extension <strong>漢字助手 — Chinese Character Helper</strong> ("Hanzi Helper").<br>
-      Effective date: December 20, 2026.
+      Effective date: December 21, 2026.
     </p>
 
     <h2>Summary</h2>
@@ -63,17 +63,21 @@
       </li>
       <li>
         <strong>Web pages and PDF files</strong> are processed locally in the browser. Hover lookups, PDF
-        rendering, Ruby annotations, and text-to-speech happen on the device, and their content is not sent
+        rendering, and Ruby annotations happen on the device, and their content is not sent
         to the developer.
       </li>
       <li>
         <strong>Optional Gemini API key and analysis text.</strong> If the user enters their own Google
         Gemini API key in the Analyzer, the key is stored locally in Chrome extension storage
         (<code>chrome.storage.local</code>) and used only to call Google's Gemini API
-        (<code>generativelanguage.googleapis.com</code>) when the user clicks Analyze or Giải tự. The text
-        the user chooses to analyze is sent directly from the browser to Google under the user's own key
-        and Google's terms. The key and analyzed text are never sent to the developer. The user can clear
-        the key or analysis text at any time from the Analyzer.
+        (<code>generativelanguage.googleapis.com</code>) directly from the browser, in two situations:
+        (1) fetching the available model list, with the key sent in the request header and no user text,
+        when the Analyzer is opened with a saved key, when the key is edited, and when the model-list
+        refresh button is clicked; and (2) analysis, when the user clicks Analyze, or Giải tự for a
+        character without a bundled article, which sends the user-entered text or selected passage and
+        prompt. The key and analyzed text are sent directly to Google under the user's own key
+        and Google's terms, and are never sent to the developer. The user can clear
+        the key or analysis text at any time from the Analyzer; clearing the key removes it from storage.
       </li>
       <li>
         <strong>Offline Giải tự library.</strong> Bundled articles and dictionaries ship inside the
@@ -82,16 +86,25 @@
       </li>
       <li>
         <strong>Text-to-speech</strong> uses the browser/OS <code>speechSynthesis</code> voices and sends no
-        audio data to the developer.
+        audio or text data to the developer. Some browser voices are network voices (for example Google's
+        zh-CN voice): with such a voice, the text being read may be sent to the browser vendor's voice
+        service to synthesize speech. Local OS voices process the text on the device. Voices are labeled
+        local or online in the extension Options, where the voice can be changed.
       </li>
     </ul>
 
     <h2>Third-party services</h2>
     <ul>
       <li>
-        <strong>Google Gemini API</strong> is contacted only when the user provides their own API key and
-        initiates an analysis. Data sent to Google is governed by the user's Google account and Google's
-        terms and privacy policy.
+        <strong>Google Gemini API</strong> is contacted only when the user provides their own API key:
+        to fetch the available model list when the Analyzer is opened with a saved key, when the key is
+        edited, or when refresh is clicked, and to run an analysis the user initiates. Data sent to
+        Google is governed by the user's Google account and Google's terms and privacy policy.
+      </li>
+      <li>
+        <strong>Browser voice services.</strong> If the user reads text aloud with a network
+        <code>speechSynthesis</code> voice, the text being read may be sent to the browser vendor's
+        voice service. Local voices keep the text on the device.
       </li>
       <li>
         <strong>Chrome sync</strong>, if enabled by the user in their browser, syncs extension settings
