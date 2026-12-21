@@ -80,6 +80,20 @@
         the key or analysis text at any time from the Analyzer; clearing the key removes it from storage.
       </li>
       <li>
+        <strong>Optional Groq API key and analysis text.</strong> The Analyzer offers Groq as an
+        alternative AI provider the user can select instead of Gemini. If the user enters their own
+        Groq API key, the key is stored locally in Chrome extension storage
+        (<code>chrome.storage.local</code>), separately from any Gemini key, and used only to call
+        Groq's API (<code>api.groq.com</code>) directly from the browser, in the same two situations:
+        (1) fetching the available model list, with the key sent in the request header and no user text,
+        when the Analyzer is opened with a saved key, when the key is edited, and when the model-list
+        refresh button is clicked; and (2) analysis, when the user clicks Analyze, or Giải tự for a
+        character without a bundled article, which sends the user-entered text or selected passage and
+        prompt. Text is sent only to the provider the user has selected. The key and analyzed text are
+        sent directly to Groq under the user's own key and Groq's terms, and are never sent to the
+        developer. Clearing the key in the Analyzer removes it from storage.
+      </li>
+      <li>
         <strong>Offline Giải tự library.</strong> Bundled articles and dictionaries ship inside the
         extension; local counts of characters without a bundled article are kept on the device to help
         prioritize future content. They are not transmitted to the developer.
@@ -100,6 +114,13 @@
         to fetch the available model list when the Analyzer is opened with a saved key, when the key is
         edited, or when refresh is clicked, and to run an analysis the user initiates. Data sent to
         Google is governed by the user's Google account and Google's terms and privacy policy.
+      </li>
+      <li>
+        <strong>Groq API</strong> is contacted only when the user selects Groq as the Analyzer provider
+        and provides their own API key: to fetch the available model list when the Analyzer is opened
+        with a saved key, when the key is edited, or when refresh is clicked, and to run an analysis
+        the user initiates. Data sent to Groq is governed by the user's Groq account and Groq's terms
+        and privacy policy.
       </li>
       <li>
         <strong>Browser voice services.</strong> If the user reads text aloud with a network
